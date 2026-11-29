@@ -7327,3 +7327,10 @@
 {"ts": "2026-11-29T20:45:44.501073+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
 {"ts": "2026-11-29T20:45:49.563851+00:00", "book": "fast", "event": "rebalance", "note": "picks: FIGHT-USDC (1.80), LIGHTER-USDC (1.69), ROBO-USDC (1.00)", "equity": 819.5312699468798}
 {"ts": "2026-11-29T20:45:50.208312+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.31x", "equity": 1068.4307426055425}
+{"ts": "2026-11-29T21:01:09.906467+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
+{"ts": "2026-11-29T21:01:18.540871+00:00", "book": "fast", "event": "fill", "product": "FIGHT-USDC", "side": "SELL", "qty": 27697.692684977665, "price": 0.010114940000000001, "fee": 1.40080249823494}
+{"ts": "2026-11-29T21:01:18.540964+00:00", "book": "fast", "event": "fill", "product": "LIGHTER-USDC", "side": "SELL", "qty": 94.34526570820518, "price": 2.8405790000000004, "fee": 1.3399759026007392}
+{"ts": "2026-11-29T21:01:18.540993+00:00", "book": "fast", "event": "fill", "product": "ROBO-USDC", "side": "SELL", "qty": 61744.06459236901, "price": 0.004167915, "fee": 1.2867200648775186}
+{"ts": "2026-11-29T21:01:18.541020+00:00", "book": "fast", "event": "rebalance", "note": "BTC below its 200-bar average: holding cash", "equity": 801.4721946769263}
+{"ts": "2026-11-29T21:01:19.149646+00:00", "book": "perps", "event": "fill", "product": "BTC-PERP", "side": "SELL", "qty": 0.01, "contracts": -1, "price": 60142.969000000005, "fee": 0.23028593800000002, "realized": 0.0, "reason": "rebalance"}
+{"ts": "2026-11-29T21:01:19.149757+00:00", "book": "perps", "event": "rebalance", "note": "BTC short 0.56x, ETH short 0.31x", "equity": 1068.78006060061}
