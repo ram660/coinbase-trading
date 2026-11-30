@@ -7404,3 +7404,9 @@
 {"ts": "2026-11-30T02:45:41.254204+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
 {"ts": "2026-11-30T02:45:51.219183+00:00", "book": "fast", "event": "rebalance", "note": "BTC below its 200-bar average: holding cash", "equity": 801.4721946769263}
 {"ts": "2026-11-30T02:45:51.736051+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.31x", "equity": 1073.021689765067}
+{"ts": "2026-11-30T03:01:13.391983+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
+{"ts": "2026-11-30T03:01:23.481126+00:00", "book": "fast", "event": "fill", "product": "FIGHT-USDC", "side": "BUY", "qty": 17748.08061797517, "price": 0.014977485, "fee": 1.3357869911282103}
+{"ts": "2026-11-30T03:01:23.481224+00:00", "book": "fast", "event": "fill", "product": "PONS-USDC", "side": "BUY", "qty": 2179.5633047669266, "price": 0.12196094999999998, "fee": 1.3357869911282103}
+{"ts": "2026-11-30T03:01:23.481287+00:00", "book": "fast", "event": "fill", "product": "LIGHTER-USDC", "side": "BUY", "qty": 93.15875415536057, "price": 2.853426, "fee": 1.3357869911282103}
+{"ts": "2026-11-30T03:01:23.481348+00:00", "book": "fast", "event": "rebalance", "note": "picks: FIGHT-USDC (2.69), PONS-USDC (2.11), LIGHTER-USDC (1.26)", "equity": 797.066300553265}
+{"ts": "2026-11-30T03:01:24.063403+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.31x", "equity": 1069.1216897650672}
