@@ -7870,3 +7870,9 @@
 {"ts": "2026-12-01T11:45:47.334126+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
 {"ts": "2026-12-01T11:46:05.079514+00:00", "book": "fast", "event": "rebalance", "note": "picks: USELESS-USDC (1.48), PUMP-USDC (1.39), ZEC-USDC (1.34)", "equity": 608.7624029513204}
 {"ts": "2026-12-01T11:46:05.789910+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.32x", "equity": 1069.3997276610576}
+{"ts": "2026-12-01T12:01:27.193838+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
+{"ts": "2026-12-01T12:01:44.165763+00:00", "book": "fast", "event": "fill", "product": "USELESS-USDC", "side": "SELL", "qty": 141.89647122428462, "price": 0.094322815, "fee": 0.06692037302220512}
+{"ts": "2026-12-01T12:01:44.165864+00:00", "book": "fast", "event": "fill", "product": "ZEC-USDC", "side": "SELL", "qty": 0.23855775053250203, "price": 841.0492650000001, "fee": 1.003194103727071}
+{"ts": "2026-12-01T12:01:44.165908+00:00", "book": "fast", "event": "fill", "product": "PONS-USDC", "side": "BUY", "qty": 1682.2021556900236, "price": 0.12246119999999999, "fee": 1.0351984654692818}
+{"ts": "2026-12-01T12:01:44.165951+00:00", "book": "fast", "event": "rebalance", "note": "picks: USELESS-USDC (1.84), PONS-USDC (1.53), PUMP-USDC (1.47)", "equity": 618.8037505872574}
+{"ts": "2026-12-01T12:01:44.724199+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.32x", "equity": 1069.6994015884227}
