@@ -7968,3 +7968,7 @@
 {"ts": "2026-12-01T18:16:21.141308+00:00", "book": "fast", "event": "fill", "product": "ZEC-USDC", "side": "SELL", "qty": -0.0, "price": 851.69394, "fee": -0.0}
 {"ts": "2026-12-01T18:16:21.141409+00:00", "book": "fast", "event": "rebalance", "note": "picks: USELESS-USDC (2.27), LIGHTER-USDC (1.81), ZEC-USDC (1.52)", "equity": 604.9169159839638}
 {"ts": "2026-12-01T18:16:22.064216+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.31x", "equity": 1075.572494593723}
+{"ts": "2026-12-01T18:31:18.483746+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
+{"ts": "2026-12-01T18:31:38.585855+00:00", "book": "fast", "event": "fill", "product": "ZEC-USDC", "side": "SELL", "qty": -0.0, "price": 851.69394, "fee": -0.0}
+{"ts": "2026-12-01T18:31:38.585960+00:00", "book": "fast", "event": "rebalance", "note": "picks: USELESS-USDC (2.27), LIGHTER-USDC (1.81), ZEC-USDC (1.52)", "equity": 604.9169159839638}
+{"ts": "2026-12-01T18:31:39.674509+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.31x", "equity": 1075.568463450161}
