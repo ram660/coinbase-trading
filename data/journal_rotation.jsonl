@@ -7829,3 +7829,9 @@
 {"ts": "2026-12-01T09:16:03.191987+00:00", "book": "fast", "event": "fill", "product": "FIGHT-USDC", "side": "SELL", "qty": 14485.167840521406, "price": 0.013183405, "fee": 0.9548191706728456}
 {"ts": "2026-12-01T09:16:03.192059+00:00", "book": "fast", "event": "error", "error": "KeyError: 'EUL-USDC'"}
 {"ts": "2026-12-01T09:16:03.787621+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.32x", "equity": 1070.8935488608622}
+{"ts": "2026-12-01T09:31:12.124461+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
+{"ts": "2026-12-01T09:31:29.706907+00:00", "book": "fast", "event": "fill", "product": "FIGHT-USDC", "side": "SELL", "qty": 14485.167840521406, "price": 0.013183405, "fee": 0.9548191706728456}
+{"ts": "2026-12-01T09:31:29.707010+00:00", "book": "fast", "event": "fill", "product": "EUL-USDC", "side": "SELL", "qty": 12.63273829846615, "price": 1.4262865000000002, "fee": 0.09008952046567621}
+{"ts": "2026-12-01T09:31:29.707044+00:00", "book": "fast", "event": "fill", "product": "LIGHTER-USDC", "side": "BUY", "qty": 70.57807116540125, "price": 2.931465, "fee": 1.0396841476828294}
+{"ts": "2026-12-01T09:31:29.707076+00:00", "book": "fast", "event": "rebalance", "note": "picks: EUL-USDC (1.49), LIGHTER-USDC (1.26), USELESS-USDC (1.18)", "equity": 635.8772602682262}
+{"ts": "2026-12-01T09:31:30.450485+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.32x", "equity": 1070.8946646938957}
