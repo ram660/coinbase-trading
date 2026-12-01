@@ -7726,3 +7726,8 @@
 {"ts": "2026-12-01T03:01:43.561368+00:00", "book": "fast", "event": "fill", "product": "PUMP-USDC", "side": "BUY", "qty": 79196.3930099536, "price": 0.0029564775, "fee": 1.1765947437943973}
 {"ts": "2026-12-01T03:01:43.561431+00:00", "book": "fast", "event": "rebalance", "note": "picks: DRV-USDC (1.39), USELESS-USDC (1.26), PUMP-USDC (1.24)", "equity": 702.0760240332386}
 {"ts": "2026-12-01T03:01:44.096374+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.31x", "equity": 1073.788185099533}
+{"ts": "2026-12-01T03:15:48.735853+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
+{"ts": "2026-12-01T03:15:56.176565+00:00", "book": "fast", "event": "fill", "product": "PUMP-USDC", "side": "SELL", "qty": 79196.3930099536, "price": 0.0029505240000000004, "fee": 1.1683542914465017}
+{"ts": "2026-12-01T03:15:56.176664+00:00", "book": "fast", "event": "fill", "product": "FIGHT-USDC", "side": "BUY", "qty": 13381.040468068319, "price": 0.01728864, "fee": 1.1625125199892696}
+{"ts": "2026-12-01T03:15:56.176734+00:00", "book": "fast", "event": "rebalance", "note": "picks: FIGHT-USDC (3.23), DRV-USDC (1.39), USELESS-USDC (1.26)", "equity": 699.0337308853815}
+{"ts": "2026-12-01T03:15:57.251975+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.31x", "equity": 1073.7872571260293}
