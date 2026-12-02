@@ -8180,3 +8180,7 @@
 {"ts": "2026-12-02T10:01:31.331421+00:00", "book": "fast", "event": "error", "error": "KeyError: 'FIGHT-USDC'"}
 {"ts": "2026-12-02T10:01:31.915443+00:00", "book": "perps", "event": "fill", "product": "BTC-PERP", "side": "SELL", "qty": 0.01, "contracts": -1, "price": 59628.072, "fee": 0.229256144, "realized": 0.0, "reason": "rebalance"}
 {"ts": "2026-12-02T10:01:31.915592+00:00", "book": "perps", "event": "rebalance", "note": "BTC short 0.55x, ETH short 0.31x", "equity": 1077.5908596983961}
+{"ts": "2026-12-02T10:15:46.972299+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
+{"ts": "2026-12-02T10:16:02.792433+00:00", "book": "fast", "event": "error", "error": "KeyError: 'FIGHT-USDC'"}
+{"ts": "2026-12-02T10:16:03.291628+00:00", "book": "perps", "event": "fill", "product": "BTC-PERP", "side": "BUY", "qty": 0.01, "contracts": 1, "price": 59651.928, "fee": 0.22930385599999997, "realized": -0.23855999999999766, "reason": "rebalance"}
+{"ts": "2026-12-02T10:16:03.291735+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.31x", "equity": 1077.2420156965497}
