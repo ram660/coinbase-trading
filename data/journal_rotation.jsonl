@@ -8237,3 +8237,6 @@
 {"ts": "2026-12-02T13:31:21.060266+00:00", "book": "fast", "event": "fill", "product": "USELESS-USDC", "side": "SELL", "qty": 853.3112334184151, "price": 0.091784085, "fee": 0.3916019538976533}
 {"ts": "2026-12-02T13:31:21.060308+00:00", "book": "fast", "event": "error", "error": "KeyError: 'FIGHT-USDC'"}
 {"ts": "2026-12-02T13:31:21.961644+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.31x", "equity": 1073.1487969865257}
+{"ts": "2026-12-02T13:45:43.989211+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
+{"ts": "2026-12-02T13:46:00.026525+00:00", "book": "fast", "event": "rebalance", "note": "picks: FIGHT-USDC (10.04), RITUAL-USDC (3.26), USELESS-USDC (2.18)", "equity": 803.7445072681826}
+{"ts": "2026-12-02T13:46:00.855156+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.31x", "equity": 1073.1508126189506}
