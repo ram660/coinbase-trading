@@ -8207,3 +8207,9 @@
 {"ts": "2026-12-02T11:46:04.298545+00:00", "book": "fast", "event": "rebalance", "note": "BTC below its 200-bar average: holding cash", "equity": 763.8392292490684}
 {"ts": "2026-12-02T11:46:05.243772+00:00", "book": "perps", "event": "fill", "product": "BTC-PERP", "side": "BUY", "qty": 0.01, "contracts": 1, "price": 59571.912, "fee": 0.229143824, "realized": -0.23823999999993248, "reason": "rebalance"}
 {"ts": "2026-12-02T11:46:05.243876+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.31x", "equity": 1077.040399648134}
+{"ts": "2026-12-02T12:01:14.897659+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
+{"ts": "2026-12-02T12:01:30.686608+00:00", "book": "fast", "event": "fill", "product": "RITUAL-USDC", "side": "BUY", "qty": 1311.918575887821, "price": 0.19310650499999998, "fee": 1.2730653820817805}
+{"ts": "2026-12-02T12:01:30.686721+00:00", "book": "fast", "event": "fill", "product": "USELESS-USDC", "side": "BUY", "qty": 2798.5566349702503, "price": 0.09052524, "fee": 1.2730653820817805}
+{"ts": "2026-12-02T12:01:30.686787+00:00", "book": "fast", "event": "fill", "product": "PUMP-USDC", "side": "BUY", "qty": 86657.56479538271, "price": 0.002923461, "fee": 1.2730653820817805}
+{"ts": "2026-12-02T12:01:30.686849+00:00", "book": "fast", "event": "rebalance", "note": "picks: RITUAL-USDC (2.47), USELESS-USDC (2.18), PUMP-USDC (1.41)", "equity": 759.6402129963249}
+{"ts": "2026-12-02T12:01:31.325022+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.31x", "equity": 1073.740957467201}
