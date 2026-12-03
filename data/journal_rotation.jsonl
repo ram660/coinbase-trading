@@ -8541,3 +8541,6 @@
 {"ts": "2026-12-03T14:45:53.532687+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
 {"ts": "2026-12-03T14:46:02.478298+00:00", "book": "fast", "event": "rebalance", "note": "BTC below its 200-bar average: holding cash", "equity": 803.7528299063017}
 {"ts": "2026-12-03T14:46:03.631681+00:00", "book": "perps", "event": "rebalance", "note": "BTC short 0.47x, ETH short 0.28x", "equity": 1105.4681849514038}
+{"ts": "2026-12-03T15:01:24.367530+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
+{"ts": "2026-12-03T15:01:32.085324+00:00", "book": "fast", "event": "rebalance", "note": "BTC below its 200-bar average: holding cash", "equity": 803.7528299063017}
+{"ts": "2026-12-03T15:01:32.781708+00:00", "book": "perps", "event": "rebalance", "note": "BTC short 0.48x, ETH short 0.29x", "equity": 1098.0159884962568}
