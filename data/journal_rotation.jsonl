@@ -9279,3 +9279,7 @@
 {"ts": "2026-12-06T03:45:47.002108+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
 {"ts": "2026-12-06T03:45:55.681674+00:00", "book": "fast", "event": "rebalance", "note": "BTC below its 200-bar average: holding cash", "equity": 803.7528299063017}
 {"ts": "2026-12-06T03:45:57.858133+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.37x", "equity": 1096.6615227899892}
+{"ts": "2026-12-06T04:01:13.318713+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
+{"ts": "2026-12-06T04:01:20.560455+00:00", "book": "fast", "event": "rebalance", "note": "BTC below its 200-bar average: holding cash", "equity": 803.7528299063017}
+{"ts": "2026-12-06T04:01:22.602821+00:00", "book": "perps", "event": "fill", "product": "ETH-PERP", "side": "BUY", "qty": 0.1, "contracts": 1, "price": 1392.7785, "fee": 0.13785557, "realized": 10.008290457247382, "reason": "rebalance"}
+{"ts": "2026-12-06T04:01:22.602946+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.26x", "equity": 1089.4522217931678}
