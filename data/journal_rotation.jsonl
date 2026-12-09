@@ -10316,3 +10316,8 @@
 {"ts": "2026-12-09T17:45:57.991161+00:00", "book": "fast", "event": "fill", "product": "ALLO-USDC", "side": "SELL", "qty": -0.0, "price": 0.1641179, "fee": -0.0}
 {"ts": "2026-12-09T17:45:57.991257+00:00", "book": "fast", "event": "rebalance", "note": "picks: ALLO-USDC (3.44), PONS-USDC (2.46), FIGHT-USDC (1.81)", "equity": 764.1365139238379}
 {"ts": "2026-12-09T17:45:59.032879+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.28x", "equity": 1066.5835816024378}
+{"ts": "2026-12-09T18:01:16.450011+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
+{"ts": "2026-12-09T18:01:24.103724+00:00", "book": "fast", "event": "fill", "product": "FIGHT-USDC", "side": "SELL", "qty": 9177.261411098836, "price": 0.027466260000000003, "fee": 1.2603252400260376}
+{"ts": "2026-12-09T18:01:24.103833+00:00", "book": "fast", "event": "fill", "product": "TRUST-USDC", "side": "BUY", "qty": 3293.6218956592684, "price": 0.075767865, "fee": 1.2540236138259073}
+{"ts": "2026-12-09T18:01:24.103917+00:00", "book": "fast", "event": "rebalance", "note": "picks: ALLO-USDC (3.73), PONS-USDC (2.11), TRUST-USDC (2.00)", "equity": 778.644406444808}
+{"ts": "2026-12-09T18:01:24.716190+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.28x", "equity": 1067.0871265426017}
