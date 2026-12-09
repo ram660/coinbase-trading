@@ -10387,3 +10387,6 @@
 {"ts": "2026-12-09T23:01:27.350224+00:00", "book": "fast", "event": "fill", "product": "ALLO-USDC", "side": "BUY", "qty": 1525.723361714962, "price": 0.16438215, "fee": 1.260309982431825}
 {"ts": "2026-12-09T23:01:27.350284+00:00", "book": "fast", "event": "rebalance", "note": "picks: PONS-USDC (3.11), SYRUP-USDC (2.23), ALLO-USDC (2.16)", "equity": 752.0290449893048}
 {"ts": "2026-12-09T23:01:28.333833+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.28x", "equity": 1066.3083449029232}
+{"ts": "2026-12-09T23:15:51.379925+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
+{"ts": "2026-12-09T23:15:59.397409+00:00", "book": "fast", "event": "rebalance", "note": "picks: PONS-USDC (3.11), SYRUP-USDC (2.23), ALLO-USDC (2.16)", "equity": 752.0290449893048}
+{"ts": "2026-12-09T23:16:00.433639+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.28x", "equity": 1066.3094358009785}
