@@ -10270,3 +10270,9 @@
 {"ts": "2026-12-09T14:45:55.695343+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
 {"ts": "2026-12-09T14:46:02.220425+00:00", "book": "fast", "event": "rebalance", "note": "BTC below its 200-bar average: holding cash", "equity": 803.7528299063017}
 {"ts": "2026-12-09T14:46:03.178816+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.27x", "equity": 1073.2739099274365}
+{"ts": "2026-12-09T15:01:21.410680+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
+{"ts": "2026-12-09T15:01:29.844259+00:00", "book": "fast", "event": "fill", "product": "PONS-USDC", "side": "BUY", "qty": 2010.9041473144441, "price": 0.13256625, "fee": 1.3395880498438362}
+{"ts": "2026-12-09T15:01:29.844346+00:00", "book": "fast", "event": "fill", "product": "TRUST-USDC", "side": "BUY", "qty": 3308.6402523179413, "price": 0.080570265, "fee": 1.3395880498438362}
+{"ts": "2026-12-09T15:01:29.844387+00:00", "book": "fast", "event": "fill", "product": "LTC-USDC", "side": "BUY", "qty": 7.3030588619439705, "price": 36.502242, "fee": 1.3395880498438362}
+{"ts": "2026-12-09T15:01:29.844425+00:00", "book": "fast", "event": "rebalance", "note": "picks: PONS-USDC (2.40), TRUST-USDC (2.39), LTC-USDC (1.70)", "equity": 799.3343985574916}
+{"ts": "2026-12-09T15:01:31.320894+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.29x", "equity": 1063.873716636489}
