@@ -10348,3 +10348,6 @@
 {"ts": "2026-12-09T20:01:22.005670+00:00", "book": "fast", "event": "fill", "product": "TRUST-USDC", "side": "SELL", "qty": 3293.6218956592684, "price": 0.07766115000000001, "fee": 1.2789323204103942}
 {"ts": "2026-12-09T20:01:22.005700+00:00", "book": "fast", "event": "rebalance", "note": "BTC below its 200-bar average: holding cash", "equity": 756.185989459095}
 {"ts": "2026-12-09T20:01:22.952596+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.28x", "equity": 1069.799271750673}
+{"ts": "2026-12-09T20:15:55.247561+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
+{"ts": "2026-12-09T20:16:01.874611+00:00", "book": "fast", "event": "rebalance", "note": "BTC below its 200-bar average: holding cash", "equity": 756.185989459095}
+{"ts": "2026-12-09T20:16:02.516879+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.28x", "equity": 1069.7980908844831}
