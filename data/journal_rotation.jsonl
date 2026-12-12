@@ -11140,3 +11140,6 @@
 {"ts": "2026-12-12T13:01:13.708889+00:00", "book": "fast", "event": "fill", "product": "LTC-USDC", "side": "BUY", "qty": 6.325811571250945, "price": 38.945463, "fee": 1.2379982939353043}
 {"ts": "2026-12-12T13:01:13.708920+00:00", "book": "fast", "event": "rebalance", "note": "picks: CAP-USDC (1.85), PEARL-USDC (1.72), LTC-USDC (0.88)", "equity": 740.0759393037927}
 {"ts": "2026-12-12T13:01:14.280505+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.27x", "equity": 1075.158979869671}
+{"ts": "2026-12-12T13:15:51.036066+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
+{"ts": "2026-12-12T13:15:55.811374+00:00", "book": "fast", "event": "rebalance", "note": "picks: CAP-USDC (1.85), PEARL-USDC (1.72), LTC-USDC (0.88)", "equity": 740.0759393037927}
+{"ts": "2026-12-12T13:15:57.949448+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.27x", "equity": 1075.1614341593088}
