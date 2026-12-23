@@ -42,3 +42,29 @@ class StoreTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BotPullTest(unittest.TestCase):
+    def test_bot_pull_filters_chat_and_keeps_offset(self):
+        import os
+        from cbagent.telegram_feed import bot_pull
+
+        ups = [{"update_id": 10, "channel_post": {"message_id": 5, "date": 0, "chat": {"id": -100, "title": "Alerts"},
+                                                   "text": "ETH/USDT LONG entry 3000 SL 2900 TP1 3200"}},
+               {"update_id": 11, "message": {"message_id": 1, "date": 0, "chat": {"id": 42}, "text": "hello"}},
+               {"update_id": 12, "channel_post": {"message_id": 6, "date": 0, "chat": {"id": -100, "title": "Alerts"},
+                                                   "caption": "BTC buy entry 90000"}}]
+        calls = []
+
+        def fake(token, offset):
+            calls.append(offset)
+            return ups if offset == 0 else []
+
+        with tempfile.TemporaryDirectory() as d:
+            new, seen = bot_pull(Path(d), {"TELEGRAM_BOT_TOKEN": "t"}, "-100", get_updates=fake)
+            self.assertEqual([r["id"] for r in new], [5, 6])
+            self.assertEqual(new[0]["parsed"]["stop"], 2900.0)
+            self.assertEqual(new[1]["parsed"]["coin"], "BTC")
+            self.assertEqual(seen, {"-100": "Alerts", "42": ""})
+            bot_pull(Path(d), {"TELEGRAM_BOT_TOKEN": "t"}, "-100", get_updates=fake)
+            self.assertEqual(calls, [0, 13])

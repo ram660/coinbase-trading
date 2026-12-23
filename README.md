@@ -125,6 +125,15 @@ cbagent alerts add --from-plan                  # stop and target alerts; `cbage
 
 ### Telegram alert channel (read-only)
 
+If the channel or group admin has added your bot as an admin, the bot reads it (no login needed):
+
+```
+cbagent tg pull --bot                           # lists every chat the bot saw; then set TG_ALERT_CHAT_ID to the alerts one
+cbagent tg pull --bot --channel -100123456789   # saves only that chat's posts (run at least daily: Telegram keeps ~24h)
+```
+
+Otherwise:
+
 Reads trade calls from a Telegram channel you are a member of, as your own account (a bot can't read someone
 else's channel). Nothing is traded. Run on your own computer:
 

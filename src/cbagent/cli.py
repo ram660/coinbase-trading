@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from dataclasses import replace
@@ -455,6 +456,14 @@ def cmd_tg(cfg: Config, args) -> int:
     elif args.action == "channels":
         for cid, name in tg.list_channels(cfg.data_dir, cfg.env):
             print(f"{cid:>16}  {name}")
+    elif args.action == "pull" and args.bot:
+        chat = args.channel or cfg.env.get("TG_ALERT_CHAT_ID") or os.environ.get("TG_ALERT_CHAT_ID")
+        new, seen = tg.bot_pull(cfg.data_dir, cfg.env, chat)
+        for cid, title in seen.items():
+            print(f"seen chat {cid}  {title}")
+        print(f"{len(new)} new message(s) saved to {store.path}")
+        for r in new:
+            _print_alert(r)
     elif args.action == "pull":
         channel = args.channel or cfg.env.get("TG_CHANNEL")
         if not channel:
@@ -612,6 +621,8 @@ def main(argv: list[str] | None = None) -> int:
     tg.add_argument("action", nargs="?", default="show", choices=["login", "channels", "pull", "show"])
     tg.add_argument("--channel", help="@name, t.me link or numeric id (default TG_CHANNEL)")
     tg.add_argument("--limit", type=int, default=50)
+    tg.add_argument("--bot", action="store_true",
+                    help="with pull: read through TELEGRAM_BOT_TOKEN (bot must be admin there); chat from --channel or TG_ALERT_CHAT_ID")
     tg.add_argument("--all", action="store_true", help="with pull: refetch the last --limit, not only newer ones")
     tg.set_defaults(fn=cmd_tg)
 

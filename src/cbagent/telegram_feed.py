@@ -23,6 +23,9 @@ _NUM = r"\$?\s*([0-9]+(?:[.,][0-9]+)?)"
 _SIDE = re.compile(r"\b(buy|long|sell|short)\b", re.I)
 _PAIR = re.compile(r"(?:#|\$)?\b([A-Z0-9]{2,10})\s*[/\-]?\s*(USDT|USDC|USD|PERP)\b")
 _TAG = re.compile(r"[#$]([A-Za-z][A-Za-z0-9]{1,9})\b")
+_CAPS = re.compile(r"\b([A-Z][A-Z0-9]{1,9})\b")
+_NOT_COINS = {"TP", "SL", "TP1", "TP2", "TP3", "TP4", "LONG", "SHORT", "BUY", "SELL", "USD", "USDT", "USDC", "ENTRY",
+              "STOP", "TARGET", "NOW", "ALERT", "SIGNAL", "SPOT", "PERP", "CMP", "NEW", "UPDATE", "CLOSE", "RISK"}
 _ENTRY = re.compile(r"\b(?:entry|entries|buy(?:\s+zone)?|enter|price)\b\s*(?:zone|price)?\s*[:@\-=]?\s*" + _NUM
                     + r"(?:\s*(?:-|to|–)\s*" + _NUM + r")?", re.I)
 _STOP = re.compile(r"\b(?:sl|stop(?:\s*loss)?|stoploss)\b\s*[:@\-=]?\s*" + _NUM, re.I)
@@ -44,6 +47,8 @@ def parse_alert(text: str) -> dict | None:
     if coin is None:
         tag = _TAG.search(text)
         coin = tag.group(1).upper() if tag else None
+    if coin is None:  # a bare ticker such as "BTC buy"
+        coin = next((w for w in _CAPS.findall(text) if w not in _NOT_COINS), None)
     if coin is None or side_m is None:
         return None
     side = "BUY" if side_m.group(1).lower() in ("buy", "long") else "SELL"
@@ -156,3 +161,62 @@ def fetch_messages(data_dir: Path, env: dict, channel: str, limit: int, min_id: 
 
     with client:
         return client.loop.run_until_complete(go())
+
+
+# --- Bot route: works once the channel or group admin adds Ram's bot (as admin, so it sees every post). ---
+
+def _bot_token(env: dict) -> str:
+    token = os.environ.get("TELEGRAM_BOT_TOKEN") or env.get("TELEGRAM_BOT_TOKEN")
+    if not token:
+        raise SystemExit("Set TELEGRAM_BOT_TOKEN in the environment or config/.env")
+    return token
+
+
+def bot_get_updates(token: str, offset: int = 0, timeout: int = 0) -> list[dict]:
+    import urllib.parse
+    import urllib.request
+
+    query = urllib.parse.urlencode({"offset": offset, "timeout": timeout,
+                                    "allowed_updates": json.dumps(["channel_post", "message"])})
+    with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/getUpdates?{query}", timeout=timeout + 20) as r:
+        body = json.load(r)
+    if not body.get("ok"):
+        raise SystemExit(f"Telegram getUpdates failed: {body.get('description')}")
+    return body["result"]
+
+
+def updates_to_messages(updates: list[dict]) -> list[dict]:
+    """Flatten bot updates to {chat_id, chat_title, id, date, text}. Captions count as text (image alerts)."""
+    out = []
+    for u in updates:
+        m = u.get("channel_post") or u.get("message")
+        if not m:
+            continue
+        chat = m.get("chat", {})
+        out.append({"chat_id": str(chat.get("id")), "chat_title": chat.get("title") or chat.get("username") or "",
+                    "id": m["message_id"],
+                    "date": datetime.fromtimestamp(m.get("date", 0), timezone.utc).isoformat(timespec="seconds"),
+                    "text": m.get("text") or m.get("caption") or ""})
+    return out
+
+
+def bot_pull(data_dir: Path, env: dict, chat_id: str | None, get_updates=bot_get_updates) -> tuple[list[dict], dict]:
+    """Saves new posts from chat_id (all chats when None); returns (new rows, {chat_id: title} seen).
+
+    getUpdates only keeps about 24 hours, so this needs to run at least daily. The offset is stored so each
+    update is consumed once.
+    """
+    store = AlertStore(data_dir)
+    offset_path = store.dir / "bot_offset.json"
+    offset = json.loads(offset_path.read_text())["offset"] if offset_path.exists() else 0
+    updates = get_updates(_bot_token(env), offset)
+    msgs = updates_to_messages(updates)
+    seen = {m["chat_id"]: m["chat_title"] for m in msgs}
+    new = []
+    for cid in seen:
+        if chat_id is None or cid == str(chat_id):
+            new += store.add(cid, [m for m in msgs if m["chat_id"] == cid])
+    if updates:
+        store.dir.mkdir(parents=True, exist_ok=True)
+        offset_path.write_text(json.dumps({"offset": updates[-1]["update_id"] + 1}))
+    return new, seen
