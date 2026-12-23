@@ -446,6 +446,41 @@ def cmd_unkill(cfg: Config, args) -> int:
     return 0
 
 
+def cmd_tg(cfg: Config, args) -> int:
+    from . import telegram_feed as tg
+
+    store = tg.AlertStore(cfg.data_dir)
+    if args.action == "login":
+        tg.login(cfg.data_dir, cfg.env)
+    elif args.action == "channels":
+        for cid, name in tg.list_channels(cfg.data_dir, cfg.env):
+            print(f"{cid:>16}  {name}")
+    elif args.action == "pull":
+        channel = args.channel or cfg.env.get("TG_CHANNEL")
+        if not channel:
+            print("Give --channel (@name, t.me link or id from `cbagent tg channels`) or set TG_CHANNEL")
+            return 2
+        since = 0 if args.all else store.last_id(str(channel))
+        new = store.add(str(channel), tg.fetch_messages(cfg.data_dir, cfg.env, channel, args.limit, since))
+        print(f"{len(new)} new message(s) saved to {store.path}")
+        for r in new:
+            _print_alert(r)
+    else:
+        rows = store.load()[-args.limit:]
+        for r in rows:
+            _print_alert(r)
+        print(f"{len(rows)} shown, {store.path}")
+    return 0
+
+
+def _print_alert(r: dict) -> None:
+    p = r.get("parsed")
+    head = (f"{p['side']} {p['coin']} entry {p['entry']} stop {p['stop']} targets {p['targets']}"
+            if p else "(not parsed as a trade)")
+    text = " ".join(r["text"].split())
+    print(f"#{r['id']} {r['date']}  {head}\n    {text[:200]}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="cbagent")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -572,6 +607,13 @@ def main(argv: list[str] | None = None) -> int:
     al.add_argument("--quiet", action="store_true", help="with check: print only what rang, each line once a UTC day")
     al.add_argument("--id", type=int, action="append", help="with clear: remove these (default: the ones that rang)")
     al.set_defaults(fn=cmd_alerts)
+
+    tg = sub.add_parser("tg", help="read trade alerts from a Telegram channel (read-only, never trades)")
+    tg.add_argument("action", nargs="?", default="show", choices=["login", "channels", "pull", "show"])
+    tg.add_argument("--channel", help="@name, t.me link or numeric id (default TG_CHANNEL)")
+    tg.add_argument("--limit", type=int, default=50)
+    tg.add_argument("--all", action="store_true", help="with pull: refetch the last --limit, not only newer ones")
+    tg.set_defaults(fn=cmd_tg)
 
     pp = sub.add_parser("paper", help="paper trade against live prices (default, safe)")
     pp.add_argument("--once", action="store_true", help="run one tick and exit")

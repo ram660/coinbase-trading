@@ -123,6 +123,22 @@ cbagent ticket --reply "yes QNT"                # records Ram's reply word for w
 cbagent alerts add --from-plan                  # stop and target alerts; `cbagent alerts check` rings each once
 ```
 
+### Telegram alert channel (read-only)
+
+Reads trade calls from a Telegram channel you are a member of, as your own account (a bot can't read someone
+else's channel). Nothing is traded. Run on your own computer:
+
+```
+pip install telethon
+# TG_API_ID and TG_API_HASH from https://my.telegram.org > API development tools (env vars or config/.env)
+cbagent tg login                                # phone number + the code Telegram sends, once; session in data/telegram/
+cbagent tg channels                             # ids and names of your channels
+cbagent tg pull --channel -100123456789         # new messages -> data/telegram/alerts.jsonl with parsed coin/side/entry/stop/targets
+cbagent tg show                                 # what has been saved
+```
+
+The session file gives full access to your Telegram account: it stays in git-ignored `data/`.
+
 - **Setups**: crypto has no opening bell, so the opening range is the first hour of the UTC day.
 - **Plan** rules: stop `loss:5`, `pct:3`, `atr:2` (1-hour ATR) or `price:X`; target `gain:5`, `R:1.5`, `pct:4`,
   `atr:3` or `price:X`. `loss:` and `gain:` are dollars on the position with fees in and out included. Prices
