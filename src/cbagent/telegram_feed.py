@@ -28,9 +28,11 @@ _NOT_COINS = {"TP", "SL", "TP1", "TP2", "TP3", "TP4", "LONG", "SHORT", "BUY", "S
               "STOP", "TARGET", "NOW", "ALERT", "SIGNAL", "SPOT", "PERP", "CMP", "NEW", "UPDATE", "CLOSE", "RISK"}
 _ENTRY = re.compile(r"\b(?:entry|entries|buy(?:\s+zone)?|enter|price)\b\s*(?:zone|price)?\s*[:@\-=]?\s*" + _NUM
                     + r"(?:\s*(?:-|to|–)\s*" + _NUM + r")?", re.I)
+_AT = re.compile(r"\b(?:long|short|buy|sell)\s*@\s*" + _NUM + r"(?:\s*(?:-|to|–)\s*" + _NUM + r")?", re.I)
+_TARGETS_LIST = re.compile(r"\btargets?\s*[:\-]?\s*([0-9.,\s]+[0-9])", re.I)
 _STOP = re.compile(r"\b(?:sl|stop(?:\s*loss)?|stoploss)\b\s*[:@\-=]?\s*" + _NUM, re.I)
 _TARGET = re.compile(r"\b(?:tp\s*\d*|target\s*\d*|take\s*profit\s*\d*)\b\s*[:@\-=]?\s*" + _NUM, re.I)
-_LEVERAGE = re.compile(r"\b(\d{1,3})\s*x\b|\bleverage\s*[:\-]?\s*(\d{1,3})", re.I)
+_LEVERAGE = re.compile(r"\b(\d{1,3})\s*x\b|\bx\s*(\d{1,3})\b|\bleverage\s*[:\-]?\s*(\d{1,3})", re.I)
 
 
 def _f(value: str | None) -> float | None:
@@ -52,7 +54,7 @@ def parse_alert(text: str) -> dict | None:
     if coin is None or side_m is None:
         return None
     side = "BUY" if side_m.group(1).lower() in ("buy", "long") else "SELL"
-    entry_m = _ENTRY.search(text)
+    entry_m = _ENTRY.search(text) or _AT.search(text)
     entry_lo, entry_hi = (_f(entry_m.group(1)), _f(entry_m.group(2))) if entry_m else (None, None)
     stop_m = _STOP.search(text)
     lev_m = _LEVERAGE.search(text)
@@ -62,9 +64,19 @@ def parse_alert(text: str) -> dict | None:
         "entry": entry_lo if entry_hi is None else round((entry_lo + entry_hi) / 2, 10),
         "entry_range": [entry_lo, entry_hi] if entry_hi is not None else None,
         "stop": _f(stop_m.group(1)) if stop_m else None,
-        "targets": [_f(m.group(1)) for m in _TARGET.finditer(text)],
+        "targets": _targets(text),
         "leverage": int(next(g for g in lev_m.groups() if g)) if lev_m else None,
     }
+
+
+def _targets(text: str) -> list[float]:
+    found = [_f(m.group(1)) for m in _TARGET.finditer(text)]
+    listed = _TARGETS_LIST.search(text)  # "targets 0.0405, 0.0397, 0.038"
+    if listed:
+        many = [_f(x) for x in re.split(r"[,\s]+", listed.group(1).strip()) if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", x)]
+        if len(many) > len(found):
+            return many
+    return found
 
 
 class AlertStore:

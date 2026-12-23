@@ -68,3 +68,10 @@ class BotPullTest(unittest.TestCase):
             self.assertEqual(seen, {"-100": "Alerts", "42": ""})
             bot_pull(Path(d), {"TELEGRAM_BOT_TOKEN": "t"}, "-100", get_updates=fake)
             self.assertEqual(calls, [0, 13])
+
+
+class TomsFormatTest(unittest.TestCase):
+    def test_tracking_line(self):
+        p = parse_alert("📡 Tracking on paper: CLOUSDT SHORT @ 0.0415\n50 USDT x4 · targets 0.0405, 0.0397, 0.038 · stop 0.0438")
+        self.assertEqual((p["coin"], p["side"], p["entry"], p["stop"], p["leverage"]), ("CLO", "SELL", 0.0415, 0.0438, 4))
+        self.assertEqual(p["targets"], [0.0405, 0.0397, 0.038])
