@@ -15101,3 +15101,7 @@
 {"ts": "2026-12-25T07:31:43.132434+00:00", "book": "fast", "event": "fill", "product": "CAP-USDC", "side": "SELL", "qty": 1938.9848353802342, "price": 0.095542205, "fee": 0.926274433168948}
 {"ts": "2026-12-25T07:31:43.132516+00:00", "book": "fast", "event": "error", "error": "KeyError: 'PEARL-USDC'"}
 {"ts": "2026-12-25T07:31:44.179595+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.30x", "equity": 1054.9099448405175}
+{"ts": "2026-12-25T07:46:00.314546+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
+{"ts": "2026-12-25T07:46:12.101510+00:00", "book": "fast", "event": "fill", "product": "CAP-USDC", "side": "SELL", "qty": 1938.9848353802342, "price": 0.095542205, "fee": 0.926274433168948}
+{"ts": "2026-12-25T07:46:12.101595+00:00", "book": "fast", "event": "error", "error": "KeyError: 'PEARL-USDC'"}
+{"ts": "2026-12-25T07:46:12.574638+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.30x", "equity": 1054.9097436721013}
