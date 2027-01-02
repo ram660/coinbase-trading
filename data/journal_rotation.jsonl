@@ -17621,3 +17621,6 @@
 {"ts": "2027-01-02T11:15:52.094658+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
 {"ts": "2027-01-02T11:15:57.863824+00:00", "book": "fast", "event": "error", "error": "KeyError: 'CAP-USDC'"}
 {"ts": "2027-01-02T11:15:58.624526+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.29x", "equity": 1054.9244064920288}
+{"ts": "2027-01-02T11:31:03.139776+00:00", "book": "daily", "event": "error", "error": "KeyError: 'ELSA-USDC'"}
+{"ts": "2027-01-02T11:31:08.800168+00:00", "book": "fast", "event": "error", "error": "KeyError: 'CAP-USDC'"}
+{"ts": "2027-01-02T11:31:09.525435+00:00", "book": "perps", "event": "rebalance", "note": "BTC flat, ETH short 0.29x", "equity": 1054.922339382703}
